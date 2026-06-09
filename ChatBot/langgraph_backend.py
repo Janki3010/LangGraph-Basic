@@ -33,3 +33,13 @@ chatbot = graph.compile(checkpointer=checkpoint)
 # response = chatbot.invoke({"messages": [HumanMessage(content="what is capital of the india")]}, config=CONFIG)
 # ai_message = response["messages"][-1].content
 # print(ai_message)
+
+
+## stream response
+# for message_chunk, metadata in chatbot.stream(
+#         {'messages': [HumanMessage(content='What is the recipe to make pasta')]},
+#     config= {'configurable': {'thread_id': 'thread-21'}},
+#     stream_mode= 'messages'
+# ):
+#     if message_chunk.content:
+#         print(message_chunk.content, end='', flush=True)
